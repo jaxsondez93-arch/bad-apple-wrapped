@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16121c">
+  <meta name="description" content="Bad Apple!! as a five-card Wrapped story, with real stats from the film.">
+  <title>Bad Apple!! Wrapped</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="wrapped.js"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <span class="brand"><span class="brand-mark" aria-hidden="true">✳</span> BAD APPLE!! <strong>WRAPPED</strong></span>
+      <span class="edition">THE SHADOW EDITION <span> / </span> 01</span>
+    </header>
+    <nav class="chapters" aria-label="Wrapped stories">
+      <button type="button" aria-current="step"><span class="bar" aria-hidden="true"></span><span>01<span class="label"> Track</span></span></button>
+      <button type="button"><span class="bar" aria-hidden="true"></span><span>02<span class="label"> Frames</span></span></button>
+      <button type="button"><span class="bar" aria-hidden="true"></span><span>03<span class="label"> Light</span></span></button>
+      <button type="button"><span class="bar" aria-hidden="true"></span><span>04<span class="label"> Motion</span></span></button>
+      <button type="button"><span class="bar" aria-hidden="true"></span><span>05<span class="label"> Wrapped</span></span></button>
+    </nav>
+    <section class="story" id="story" data-chapter="0" aria-label="Bad Apple Wrapped story">
+      <div class="copy">
+        <p id="eyebrow" class="eyebrow">01 / YOUR TOP TRACK</p>
+        <div id="card" aria-live="polite" aria-atomic="true">
+          <h1 id="headline">Bad Apple<span>!!</span></h1>
+          <p id="detail">One track. A whole world in black and white.</p>
+        </div>
+        <div class="story-actions">
+          <button id="play" class="primary" type="button"><span id="play-icon" aria-hidden="true">▶</span> <span id="play-label">Play film</span></button>
+          <button id="previous" class="arrow" type="button" aria-label="Previous story" disabled>←</button>
+          <button id="next" class="arrow" type="button" aria-label="Next story">→</button>
+        </div>
+      </div>
+      <div class="media">
+        <div class="media-frame">
+          <div class="frame-top"><span>✳ &nbsp; NOW SHOWING</span><span id="story-index">01 / 05</span></div>
+          <video id="film" controls playsinline preload="metadata" poster="cover.webp" src="bad-apple.mp4" aria-label="Bad Apple animation with the original soundtrack"></video>
+          <div class="frame-bottom"><span>BAD APPLE!! FEAT. NOMICO</span><span id="timecode">0:00</span></div>
+        </div>
+      </div>
+    </section>
+    <p id="status" class="status" role="status" hidden></p>
+    <footer><span>Fan-made. Stats describe the film, not your listening history.</span><a href="https://github.com/jaxsondez93-arch/bad-apple-wrapped">Source on GitHub ↗</a></footer>
+  </main>
+</body>
+</html>
