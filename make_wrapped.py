@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Create the credits-free cut, cover image, and measured Wrapped stats."""
+"""Create the credits-free Wrapped mosaic, cover image, and measured film stats."""
 import argparse
 from collections import deque
 import json
 from pathlib import Path
 import subprocess
+
+from mosaic import render
 
 CUT_SECONDS = '217.6174'
 FPS = 30000 / 1001
@@ -62,12 +64,16 @@ def main():
     parser.add_argument('source', type=Path)
     args = parser.parse_args()
     out = Path(__file__).resolve().parent
-    video = out / 'bad-apple.mp4'
+    build = out / 'build'
+    build.mkdir(exist_ok=True)
+    video = build / 'source-cut.mp4'
     run_ffmpeg('-i', str(args.source), '-t', CUT_SECONDS, '-map', '0:v:0', '-map', '0:a:0',
                '-map_metadata', '-1', '-c', 'copy', '-movflags', '+faststart', '-y', str(video))
-    run_ffmpeg('-ss', '36.4', '-i', str(video), '-vf', 'scale=720:-2,setsar=1',
-               '-frames:v', '1', '-y', str(out / 'cover.webp'))
     stats = analyze(video)
+    mosaic = out / 'wrapped-mosaic.mp4'
+    render(video, mosaic, stats)
+    run_ffmpeg('-ss', '36.4', '-i', str(mosaic), '-vf', 'scale=720:-2,setsar=1',
+               '-frames:v', '1', '-y', str(out / 'cover.webp'))
     (out / 'stats.js').write_text(f'export default {json.dumps(stats, indent=2)};\n')
     print(json.dumps(stats, indent=2))
 
